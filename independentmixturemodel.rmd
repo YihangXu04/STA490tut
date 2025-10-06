@@ -1,0 +1,46 @@
+---
+title: "mixture model"
+output: pdf_document
+date: "2025-10-06"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+```{r}
+generate_mixture <- function(n){
+  lambda1 <- 1
+  lambda2 <- 9
+  pi1 <- 0.1
+  pi2 <- 0.9
+  components <- sample(1:2, size = n, replace = TRUE, prob = c(pi1,pi2))
+  sim_data <- sapply(components,function(c){
+    if(c == 1){
+      rpois(1,lambda1)
+      }else{rpois(1,lambda2)}
+  })
+  return(sim_data)
+}
+generate_mixture(n = 5)
+```
+
